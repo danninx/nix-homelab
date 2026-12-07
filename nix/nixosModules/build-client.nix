@@ -35,7 +35,7 @@
   };
 
   programs.ssh.knownHosts."curry.tail7268ae.ts.net".publicKey =
-    "curry ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEpQIl+KKR1SrCxpe6m8vncqEWzCO2D89IlV+k4YWSSR";
+    "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEpQIl+KKR1SrCxpe6m8vncqEWzCO2D89IlV+k4YWSSR";
   programs.ssh.extraConfig = ''
     Host curry.tail7268ae.ts.net
       ConnectTimeout 5
