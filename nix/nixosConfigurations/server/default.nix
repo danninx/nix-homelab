@@ -34,6 +34,8 @@
   networking.hostName = "curry";
 
   services.tailscale.enable = true;
+  services.tailscale.openFirewall = true;
+  services.tailscale.extraSetFlags = [ "--ssh" ];
 
   environment.systemPackages = with pkgs; [
     vim
