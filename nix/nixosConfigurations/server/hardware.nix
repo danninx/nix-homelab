@@ -7,7 +7,7 @@
   boot = {
     kernelModules = [
       "kvm-amd"
-      "ipmi_sd"
+      "ipmi_si"
       "ipmi_devintf"
       "ast"
     ];
