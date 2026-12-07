@@ -3,10 +3,14 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-26.11";
+    sops-nix = {
+      url = "github:Mic92/sops-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
-    inputs@{ nixpkgs, ... }:
+    inputs@{ nixpkgs, sops-nix, ... }:
     let
       system = "x86_64-linux";
       pkgs = import nixpkgs {
@@ -19,11 +23,12 @@
 
       formatter.x86_64-linux = pkgs.nixfmt-tree;
 
-      nixosConfigurations.curry = pkgs.lib.nixosSystem {
+      nixosConfigurations.curry = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         specialArgs = { inherit inputs; };
         modules = [
-          ./nix/nixosConfigurations.server
+          sops-nix.nixosModules.sops
+          ./nix/nixosConfigurations/server
         ];
       };
     };

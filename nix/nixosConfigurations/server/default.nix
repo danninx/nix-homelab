@@ -6,6 +6,8 @@
     ./remote-builds.nix
   ];
 
+  sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.supportedFilesystems = [ "zfs" ];

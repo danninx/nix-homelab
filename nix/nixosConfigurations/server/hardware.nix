@@ -4,22 +4,24 @@
   hardware.enableRedistributableFirmware = true;
   hardware.cpu.amd.updateMicrocode = true;
 
-  boot.kernelModules = [
-    "kvm-amd"
-    "ipmi_sd"
-    "ipmi_devintf"
-    "ast"
-  ];
-  boot.initrd.availableKernelModules = [
-    "ahci"
-    "igb"
-    "nvme"
-    "sd_mod"
-    "xhci_pci"
-    "usbhid"
-  ];
-  boot.initrd.kernelModules = [ ];
-  boot.extraModulePackages = [ ];
+  boot = {
+    kernelModules = [
+      "kvm-amd"
+      "ipmi_sd"
+      "ipmi_devintf"
+      "ast"
+    ];
+    initrd.availableKernelModules = [
+      "ahci"
+      "igb"
+      "nvme"
+      "sd_mod"
+      "xhci_pci"
+      "usbhid"
+    ];
+    initrd.kernelModules = [ ];
+    extraModulePackages = [ ];
+  };
 
   fileSystems."/" = {
     device = "/dev/disk/by-uuid/b6084276-3ff1-4b06-ba15-169924a4b92d";
