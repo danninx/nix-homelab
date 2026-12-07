@@ -31,5 +31,7 @@
           ./nix/nixosConfigurations/server
         ];
       };
+
+      nixosModules.build-client = ./nix/nixosModules/build-client.nix;
     };
 }

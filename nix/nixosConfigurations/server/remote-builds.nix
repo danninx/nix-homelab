@@ -10,10 +10,17 @@
   };
 
   nix.settings = {
-    trusted-users = [ "root" "remotebuild" ];
+    trusted-users = [
+      "root"
+      "remotebuild"
+    ];
     max-jobs = 16;
     cores = 8;
-    system-features = [ "nixos-test" "benchmark" "big-parallel" "kvm"
+    system-features = [
+      "nixos-test"
+      "benchmark"
+      "big-parallel"
+      "kvm"
     ];
     min-free = 50 * 1024 * 1024 * 1024;
     max-free = 200 * 1024 * 1024 * 1024;
@@ -21,8 +28,8 @@
 
   # harmonia cache serving
   sops.secrets.harmonia-private-key = {
-   sopsFile = ../../../secrets/harmonia.yaml;
-   key = "private_key";
+    sopsFile = ../../../secrets/harmonia.yaml;
+    key = "private_key";
   };
 
   services.harmonia.cache = {
