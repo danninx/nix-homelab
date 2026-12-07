@@ -6,7 +6,7 @@
 
     buildMachines = [
       {
-        hostName = "curry";
+        hostName = "curry.tail7268ae.ts.net";
         protocol = "ssh-ng";
         sshUser = "remotebuild";
         systems = [
