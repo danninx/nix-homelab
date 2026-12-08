@@ -1,7 +1,7 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
-  buildInputs = with pkgs; [
+  packages = with pkgs; [
     nixd
     nil
 
@@ -9,5 +9,7 @@ pkgs.mkShell {
     wget
     dig
     jq
+
+    sops
   ];
 }
