@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./apps/nginx.nix
     ./hardware.nix
     ./remote-builds.nix
   ];
@@ -32,8 +33,17 @@
     "flakes"
   ];
 
-  networking.hostId = "ff43e191";
-  networking.hostName = "curry";
+  networking = {
+    hostId = "ff43e191";
+    hostName = "curry";
+    useDHCP = false;
+    interfaces.eno2.ipv4.addresses = [{
+      address = "192.168.50.5";
+      prefixLength = 24;
+    }];
+    defaultGateway = "192.168.50.1";
+    nameservers = [ "1.1.1.1" "9.9.9.9" ];
+  };
 
   services.tailscale.enable = true;
   services.tailscale.openFirewall = true;
