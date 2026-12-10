@@ -13,6 +13,7 @@ pkgs.mkShell {
     wget
     dig
     jq
+    just
 
     awscli2
     sops
