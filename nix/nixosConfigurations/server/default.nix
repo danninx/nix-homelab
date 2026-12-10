@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./apps/garage.nix
     ./apps/nginx.nix
     ./hardware.nix
     ./remote-builds.nix
