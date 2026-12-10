@@ -4,6 +4,8 @@
   imports = [
     ./apps/garage.nix
     ./apps/nginx.nix
+
+    ./acme.nix
     ./hardware.nix
     ./remote-builds.nix
   ];
