@@ -1,6 +1,10 @@
 { pkgs, ... }:
 
 pkgs.mkShell {
+  env = {
+    AWS_PROFILE = "homelab";
+  };
+
   packages = with pkgs; [
     nixd
     nil
@@ -10,6 +14,7 @@ pkgs.mkShell {
     dig
     jq
 
+    awscli2
     sops
   ];
 }
