@@ -2,7 +2,7 @@
 {
   sops.secrets.cloudflare-token = {
     owner = "acme";
-    sopsFile = ../../../../secrets/cloudflare.yaml;
+    sopsFile = ../../../secrets/cloudflare.yaml;
     key = "api_token";
   };
 
