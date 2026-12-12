@@ -9,6 +9,7 @@
     ./acme.nix
     ./hardware.nix
     ./remote-builds.nix
+    ./sanoid.nix
   ];
 
   sops.age.keyFile = "/var/lib/sops-nix/key.txt";
@@ -46,7 +47,7 @@
       prefixLength = 24;
     }];
     defaultGateway = "192.168.50.1";
-    nameservers = [ "1.1.1.1" "9.9.9.9" ];
+    nameservers = [ "192.168.50.1" "1.1.1.1" "9.9.9.9" ];
   };
 
   services.tailscale.enable = true;
