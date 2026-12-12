@@ -4,7 +4,7 @@ let
   certDir = config.security.acme.certs."lab.dfajardo.dev".directory;
 in
 {
-  security.acme.certs."lab.dfajardo.dev".reloadServices = [ "postgresql.service" ];
+  security.acme.certs."lab.dfajardo.dev".postRun = "systemctl try-restart postgresql.service";
 
   fileSystems."/var/lib/postgres" = { device = "tank/apps/postgres"; fsType = "zfs"; };
   fileSystems."/var/lib/postgres/data" = { device = "tank/apps/postgres/data"; fsType = "zfs"; };
