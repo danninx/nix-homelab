@@ -4,6 +4,7 @@
   imports = [
     ./apps/garage.nix
     ./apps/nginx.nix
+    ./apps/postgres.nix
 
     ./acme.nix
     ./hardware.nix
