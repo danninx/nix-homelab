@@ -11,7 +11,8 @@
 
   programs.zed-editor.userSettings.ssh_connections = [
     {
-      host = "curry-code";
+      host = "curry.tail7268ae.ts.net";
+      username = "code";
       nickname = "curry";
     }
   ];
