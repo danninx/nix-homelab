@@ -8,6 +8,9 @@
     home = "/home/code";
     createHome = true;
     shell = pkgs.bashInteractive;
+    packages = with pkgs; [
+     nixd
+    ];
   };
 
   fileSystems."/home/code" = { device = "tank/apps/code"; fsType = "zfs"; };
