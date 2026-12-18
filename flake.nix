@@ -32,6 +32,8 @@
         ];
       };
 
+      homeModules.zed-remote = ./nix/homeModules/zed-remote.nix;
+
       nixosModules.build-client = ./nix/nixosModules/build-client.nix;
     };
 }

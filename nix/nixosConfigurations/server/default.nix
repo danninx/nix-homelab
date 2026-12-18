@@ -2,6 +2,7 @@
 
 {
   imports = [
+    ./apps/code.nix
     ./apps/garage.nix
     ./apps/nginx.nix
     ./apps/postgres.nix
@@ -13,6 +14,8 @@
   ];
 
   sops.age.keyFile = "/var/lib/sops-nix/key.txt";
+
+  programs.nix-ld.enable = true;
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
