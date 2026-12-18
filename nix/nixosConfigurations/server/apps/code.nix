@@ -1,6 +1,8 @@
 { pkgs, ... }:
 
 {
+  programs.direnv.enable = true;
+
   users.groups.code = { };
   users.users.code = {
     isNormalUser = true;
