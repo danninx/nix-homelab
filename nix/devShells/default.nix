@@ -7,7 +7,6 @@ pkgs.mkShell {
 
   packages = with pkgs; [
     nixd
-    nil
 
     openssl
     wget
