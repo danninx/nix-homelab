@@ -14,6 +14,9 @@
     config = {
       user.name = "Daniel Fajardo";
       user.email = "danielfajardo@pm.me";
+      user.signingKey = "0x1F82E2B9B92F8DF1";
+      commit.gpgSign = true;
+      tag.gpgSign = true;
       init.defaultBranch = "main";
       credential."https://github.com" = {
         username = "x-access-token";
@@ -28,6 +31,7 @@
     uid = 1000;
     linger = true;
     group = "code";
+    extraGroups = [ "wheel" ];
     home = "/home/code";
     createHome = true;
     shell = pkgs.bashInteractive;
