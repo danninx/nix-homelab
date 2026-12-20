@@ -29,10 +29,22 @@
 
   services.openssh = {
     enable = true;
+    ports = [ 22 2222 ];
+    openFirewall = false;
+    settings.StreamLocalBindUnlink = "yes";
     settings.PasswordAuthentication = false;
+    extraConfig = ''
+      Match LocalPort 2222
+        AllowUsers code
+    '';
   };
 
-  users.users.root.openssh.authorizedKeys.keys = [
+  networking.firewall.interfaces = {
+   eno2.allowedTCPPorts = [ 22 ];
+   tailscale.allowedTCPPorts = [ 2222 ];
+  };
+
+  users.users.code.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINE7pCuDzGTLIiiOa53YQinwyhFD9l1ZTDRl8fMp/pMK openpgp:0xAB6aE91E"
   ];
 
