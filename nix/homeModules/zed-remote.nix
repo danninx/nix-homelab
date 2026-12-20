@@ -9,7 +9,7 @@
     serverAliveInterval = 30;     # notices a dead link quickly after the laptop sleeps
     serverAliveCountMax = 3;
     remoteForwards = [{
-      bind.address = "/run/user/2001/gnupg/S.gpg-agent";
+      bind.address = "/run/user/1000/gnupg/S.gpg-agent";
       host.address = "/run/user/1000/gnupg/S.gpg-agent.extra";
     }];
   };

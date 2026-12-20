@@ -25,7 +25,8 @@
   users.groups.code = { };
   users.users.code = {
     isNormalUser = true;
-    uid = 2001;
+    uid = 1000;
+    linger = true;
     group = "code";
     home = "/home/code";
     createHome = true;
@@ -35,6 +36,17 @@
       github-cli
       nixd
     ];
+  };
+
+  systemd.user.services.gpg-socketdir = {
+    description = "Create GnuPG socket directory for agent forwarding";
+    wantedBy = [ "default.target" ];
+    unitConfig.ConditionUser = "code";
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.gnupg}/bin/gpgconf --create-socketdir";
+    };
   };
 
   fileSystems."/home/code" = { device = "tank/apps/code"; fsType = "zfs"; };
