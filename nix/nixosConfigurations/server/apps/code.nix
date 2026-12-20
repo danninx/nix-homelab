@@ -25,6 +25,7 @@
   users.groups.code = { };
   users.users.code = {
     isNormalUser = true;
+    uid = 2001;
     group = "code";
     home = "/home/code";
     createHome = true;
