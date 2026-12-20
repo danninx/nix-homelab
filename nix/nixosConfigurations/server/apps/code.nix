@@ -34,9 +34,12 @@
     packages = with pkgs; [
       git
       github-cli
+      lazygit
       nixd
     ];
   };
+
+  environment.systemPackages = [ pkgs.gnupg ];
 
   systemd.user.services.gpg-socketdir = {
     description = "Create GnuPG socket directory for agent forwarding";
@@ -50,9 +53,11 @@
   };
 
   fileSystems."/home/code" = { device = "tank/apps/code"; fsType = "zfs"; };
-  systemd.tmpfiles.settings."12-code"."/home/code".d = {
-    user = "code";
-    group = "code";
-    mode = "0700";
+  systemd.tmpfiles.settings."12-code" = {
+    "/home/code".d = { user = "code"; group = "code"; mode = "0700"; };
+    "/home/code/.gnupg".d = { user = "code"; group = "code"; mode = "0700"; };
+    "/home/code/.gnupg/gpg.conf"."L+".argument = "${pkgs.writeText "gpg.conf" ''
+      no-autostart
+    ''}";
   };
 }
