@@ -1,8 +1,8 @@
 { ... }:
 
 {
+  programs.ssh.enable = true;
   programs.ssh.matchBlocks."curry-code" = {
-    enable = true;
     hostname = "curry.tail7268ae.ts.net";
     user = "code";
     port = 2222;
