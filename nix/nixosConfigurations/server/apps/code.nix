@@ -1,10 +1,17 @@
 { config, pkgs, ... }:
 
 {
-  sops.secrets.github-token = {
-    owner = "code";
-    sopsFile = ../../../../secrets/github.yaml;
-    key = "token";
+  sops.secrets = {
+    code-passwd = {
+      sopsFile = ../../../../secrets/code.yaml;
+      key = "user_passwd";
+      neededForUsers = true;
+    };
+    github-token = {
+      owner = "code";
+      sopsFile = ../../../../secrets/github.yaml;
+      key = "token";
+    };
   };
 
   programs.direnv.enable = true;
@@ -41,6 +48,7 @@
       lazygit
       nixd
     ];
+    hashedPasswordFile = config.sops.secrets.code-passwd.path;
   };
 
   environment.systemPackages = [ pkgs.gnupg ];
